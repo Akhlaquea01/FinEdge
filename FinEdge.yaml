@@ -1,0 +1,301 @@
+openapi: 3.0.0
+info:
+  title: FinEdge
+  version: 1.0.0
+paths:
+  http://localhost:{{PORT}}/api/v1/analytics/ai-tips:
+    get:
+      summary: ai-tips
+      operationId: >-
+        c_users_akhla_onedrive_documents_bruno_sample_api_collection_finedge_ai-tips_yml
+      description: ''
+      tags:
+        - FinEdge
+      responses:
+        '200':
+          description: ''
+      security:
+        - ai-tips: []
+  http://localhost:{{PORT}}/api/v1/analytics/categorize:
+    post:
+      summary: auto-cat
+      operationId: >-
+        c_users_akhla_onedrive_documents_bruno_sample_api_collection_finedge_auto-cat_yml
+      description: ''
+      tags:
+        - FinEdge
+      responses:
+        '200':
+          description: ''
+      requestBody:
+        $ref: '#/components/requestBodies/auto-cat'
+      security:
+        - auto-cat: []
+  http://localhost:{{PORT}}/api/v1/user:
+    post:
+      summary: create User
+      operationId: >-
+        c_users_akhla_onedrive_documents_bruno_sample_api_collection_finedge_create_user_yml
+      description: ''
+      tags:
+        - FinEdge
+      responses:
+        '200':
+          description: ''
+      requestBody:
+        $ref: '#/components/requestBodies/create_user'
+    get:
+      summary: Get Users
+      operationId: >-
+        c_users_akhla_onedrive_documents_bruno_sample_api_collection_finedge_get_users_yml
+      description: This request retrieves a list of users from the JSONPlaceholder API.
+      tags:
+        - FinEdge
+      responses:
+        '200':
+          description: ''
+  http://localhost:{{PORT}}/api/v1/transaction:
+    post:
+      summary: CreateTxn
+      operationId: >-
+        c_users_akhla_onedrive_documents_bruno_sample_api_collection_finedge_createtxn_yml
+      description: ''
+      tags:
+        - FinEdge
+      responses:
+        '200':
+          description: ''
+      requestBody:
+        $ref: '#/components/requestBodies/createtxn'
+      security:
+        - createtxn: []
+    get:
+      summary: GetAllTxn
+      operationId: >-
+        c_users_akhla_onedrive_documents_bruno_sample_api_collection_finedge_getalltxn_yml
+      description: ''
+      tags:
+        - FinEdge
+      responses:
+        '200':
+          description: ''
+      security:
+        - getalltxn: []
+  http://localhost:{{PORT}}/api/v1/transaction/1:
+    delete:
+      summary: DeleteTxnById
+      operationId: >-
+        c_users_akhla_onedrive_documents_bruno_sample_api_collection_finedge_deletetxnbyid_yml
+      description: ''
+      tags:
+        - FinEdge
+      responses:
+        '200':
+          description: ''
+      security:
+        - deletetxnbyid: []
+    get:
+      summary: GetTxnById
+      operationId: >-
+        c_users_akhla_onedrive_documents_bruno_sample_api_collection_finedge_gettxnbyid_yml
+      description: ''
+      tags:
+        - FinEdge
+      responses:
+        '200':
+          description: ''
+      security:
+        - gettxnbyid: []
+    patch:
+      summary: UpdateTxnById
+      operationId: >-
+        c_users_akhla_onedrive_documents_bruno_sample_api_collection_finedge_updatetxnbyid_yml
+      description: ''
+      tags:
+        - FinEdge
+      responses:
+        '200':
+          description: ''
+      requestBody:
+        $ref: '#/components/requestBodies/updatetxnbyid'
+      security:
+        - updatetxnbyid: []
+  http://localhost:{{PORT}}/api/v1/user/login:
+    post:
+      summary: Login
+      operationId: >-
+        c_users_akhla_onedrive_documents_bruno_sample_api_collection_finedge_login_yml
+      description: ''
+      tags:
+        - FinEdge
+      responses:
+        '200':
+          description: ''
+      requestBody:
+        $ref: '#/components/requestBodies/login'
+  http://localhost:{{PORT}}/api/v1/analytics/stream:
+    get:
+      summary: stream
+      operationId: >-
+        c_users_akhla_onedrive_documents_bruno_sample_api_collection_finedge_stream_yml
+      description: ''
+      tags:
+        - FinEdge
+      responses:
+        '200':
+          description: ''
+      security:
+        - stream: []
+  http://localhost:{{PORT}}/api/v1/analytics/summary:
+    get:
+      summary: Summary
+      operationId: >-
+        c_users_akhla_onedrive_documents_bruno_sample_api_collection_finedge_summary_yml
+      description: ''
+      tags:
+        - FinEdge
+      responses:
+        '200':
+          description: ''
+      security:
+        - summary: []
+  http://localhost:{{PORT}}/api/v1/user/1:
+    get:
+      summary: UserById
+      operationId: >-
+        c_users_akhla_onedrive_documents_bruno_sample_api_collection_finedge_userbyid_yml
+      description: ''
+      tags:
+        - FinEdge
+      responses:
+        '200':
+          description: ''
+servers: []
+components:
+  schemas:
+    auto-cat:
+      type: object
+      properties:
+        description:
+          type: string
+      example:
+        description: Uber ride
+    create_user:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        password:
+          type: string
+        role:
+          type: string
+      example:
+        name: Akhlaque
+        email: akhlaquea01@gmail.com
+        password: Admin
+        role: Admin
+    createtxn:
+      type: object
+      properties:
+        type:
+          type: string
+        category:
+          type: string
+        amount:
+          type: number
+        description:
+          type: string
+        date:
+          type: string
+      example:
+        type: expense
+        category: Food
+        amount: 250.5
+        description: Lunch with friends
+        date: '2026-08-15T15:30:00.000Z'
+    login:
+      type: object
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+      example:
+        email: akhlaquea01@gmail.com
+        password: Admin
+    updatetxnbyid:
+      type: object
+      properties:
+        amount:
+          type: integer
+        description:
+          type: string
+      example:
+        amount: 300
+        description: Updated lunch description
+  requestBodies:
+    auto-cat:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/auto-cat'
+      description: ''
+      required: true
+    create_user:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/create_user'
+      description: ''
+      required: true
+    createtxn:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/createtxn'
+      description: ''
+      required: true
+    login:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/login'
+      description: ''
+      required: true
+    updatetxnbyid:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/updatetxnbyid'
+      description: ''
+      required: true
+  securitySchemes:
+    ai-tips:
+      type: http
+      scheme: bearer
+    auto-cat:
+      type: http
+      scheme: bearer
+    createtxn:
+      type: http
+      scheme: bearer
+    deletetxnbyid:
+      type: http
+      scheme: bearer
+    getalltxn:
+      type: http
+      scheme: bearer
+    gettxnbyid:
+      type: http
+      scheme: bearer
+    stream:
+      type: http
+      scheme: bearer
+    summary:
+      type: http
+      scheme: bearer
+    updatetxnbyid:
+      type: http
+      scheme: bearer
