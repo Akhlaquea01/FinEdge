@@ -1,0 +1,10 @@
+[
+  {
+    "id": 1,
+    "name": "Akhlaque",
+    "email": "akhlaquea01@gmail.com",
+    "password": "$2b$10$BoS8imV01fTWkJCBQvpC7e64N9paE1D7fehDCgKOrr3Cz.sOrIwhG",
+    "role": "Admin",
+    "createdAt": "2026-08-15T05:19:32.145Z"
+  }
+]
