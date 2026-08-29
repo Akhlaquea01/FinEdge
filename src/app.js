@@ -7,7 +7,9 @@ import userRoutes from './routes/userRoutes.js';
 import transactionRoutes from './routes/transactionRoutes.js';
 import analyticsRoutes from './routes/analyticsRoutes.js';
 import budgetRoutes from './routes/budgetRoutes.js';
-
+import { getSummary } from './controllers/analyticsController.js';
+import { authenticateUser } from './middleware/auth.js';
+import { cacheMiddleware } from './middleware/cacheMiddleware.js';
 const port = process.env.PORT || 5000;
 const app = express();
 
@@ -31,7 +33,10 @@ app.use('/api/v1/user', userRoutes);
 app.use('/api/v1/transaction', transactionRoutes);
 app.use('/api/v1/analytics', analyticsRoutes);
 app.use('/api/v1/budget', budgetRoutes);
-app.use('/summary', analyticsRoutes); // Alias for assignment spec
+
+app.use('/users', userRoutes);
+app.use('/transactions', transactionRoutes);
+app.get('/summary', authenticateUser, cacheMiddleware(60), getSummary);
 
 // 3. 404 Handler
 app.all('{*path}', (req, res, next) => {
